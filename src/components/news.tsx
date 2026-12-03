@@ -22,7 +22,7 @@ export function StoryImage({
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy to-navy-dark">
+        <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-navy to-navy-dark">
           <img src="/brand/logo-tk.png" alt="" className="h-3/5 max-h-28 opacity-80" />
         </div>
       )}
@@ -64,8 +64,8 @@ export function Meta({ story, light = false }: { story: ArticleCard; light?: boo
 export function LeadStory({ story }: { story: ArticleCard }) {
   return (
     <Link {...storyLink(story)} className="group relative block overflow-hidden rounded-lg bg-navy">
-      <StoryImage story={story} eager className="aspect-[16/10] w-full" />
-      <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+      <StoryImage story={story} eager className="aspect-16/10 w-full" />
+      <div className="absolute inset-0 hidden sm:block bg-linear-to-t from-black/90 via-black/30 to-transparent" />
       <div className="relative p-4 sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-6">
         {story.isBreaking && (
           <span className="mb-2 inline-block rounded bg-brand px-2 py-0.5 text-xs font-bold uppercase text-white">
@@ -112,7 +112,7 @@ export function GridCard({ story, big = false }: { story: ArticleCard; big?: boo
 export function RowCard({ story }: { story: ArticleCard }) {
   return (
     <Link {...storyLink(story)} className="group flex gap-3">
-      <StoryImage story={story} className="aspect-[4/3] w-1/3 max-w-32 shrink-0 self-start rounded" />
+      <StoryImage story={story} className="aspect-4/3 w-1/3 max-w-32 shrink-0 self-start rounded" />
       <div className="min-w-0">
         <h3 className="headline line-clamp-3 text-[0.98rem] group-hover:text-brand">
           {story.title}

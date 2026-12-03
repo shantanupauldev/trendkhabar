@@ -38,7 +38,7 @@ export function RichEditor({
     onUpdate: ({ editor }) => onChange(editor.isEmpty ? '' : editor.getHTML()),
   })
 
-  if (!editor) return <div className="min-h-[520px] rounded-md border border-slate-300 bg-slate-50" />
+  if (!editor) return <div className="min-h-130 rounded-md border border-slate-300 bg-slate-50" />
 
   return (
     <div className="overflow-hidden rounded-md border border-slate-300 bg-white focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15">
