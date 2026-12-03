@@ -5,7 +5,7 @@
   "preview_urls": false,
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-03",
-  "build": { "command": "npm install --prefix cloudflare --no-audit --no-fund" },
+  "build": { "command": "node scripts/check-container-access.mjs && npm install --prefix cloudflare --no-audit --no-fund" },
   "containers": [{ "class_name": "Newsroom", "image": "./Dockerfile", "max_instances": 1 }],
   "durable_objects": { "bindings": [{ "name": "APP", "class_name": "Newsroom" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Newsroom"] }]
