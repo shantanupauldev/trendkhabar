@@ -1,0 +1,63 @@
+{
+  "name": "trendkhabar",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "rsbuild dev --port 3000",
+    "generate-routes": "rsbuild build",
+    "build": "rsbuild build",
+    "start": "node --env-file-if-exists=.env.local node_modules/.bin/srvx --prod -s ../client dist/server/index.js",
+    "preview": "rsbuild preview",
+    "format": "biome format",
+    "lint": "biome lint",
+    "check": "biome check",
+    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/lib-storage": "^3.1184.0",
+    "@aws-sdk/s3-presigned-post": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
+    "@neon/auth": "^0.8.2",
+    "@neon/config": "^1.14.16",
+    "@neondatabase/serverless": "^1.2.2",
+    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-router-devtools": "1.167.4",
+    "@tanstack/react-start": "1.170.0",
+    "@tiptap/extension-image": "^3.35.1",
+    "@tiptap/extension-text-align": "^3.35.1",
+    "@tiptap/extension-youtube": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "@types/sanitize-html": "^2.16.2",
+    "files-sdk": "^3.2.1",
+    "jose": "^6.2.19",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sanitize-html": "^2.18.2",
+    "srvx": "^0.12.7",
+    "tailwindcss": "^4.1.18",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.5",
+    "@rsbuild/core": "^2.1.13",
+    "@rsbuild/plugin-react": "^2.1.0",
+    "@rsbuild/plugin-tailwindcss": "^2.0.3",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^6.0.2"
+  },
+  "intent": {
+    "skills": [
+      "*"
+    ]
+  }
+}
