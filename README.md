@@ -15,5 +15,5 @@ This deployment runs the Node SSR server and serves its client assets from the s
    - AWS_ENDPOINT_URL_S3
    - AWS_REGION
 
-4. Run `./cloudflare/node_modules/.bin/wrangler deploy` from the repository root. Wrangler runs the application build before packaging the container. Only the build output and npm manifests are included in the Docker build context.
+4. Run `npm run build` and then `./cloudflare/node_modules/.bin/wrangler deploy` from the repository root. For Cloudflare Workers Builds, set the build command to `npm run build` and the deploy command to `npx wrangler deploy`. Wrangler installs the Worker dependencies from `cloudflare/package.json` before bundling the Worker. Only the build output and npm manifests are included in the Docker build context.
 5. Open the Worker URL and check the homepage, a brand image, and admin sign-in. Add the public origin to the Neon Auth trusted origins. When ready to move traffic, attach the production domain in the Worker's **Settings → Domains & Routes**. The site's canonical URLs target trendkhabar.com.
