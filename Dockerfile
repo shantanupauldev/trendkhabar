@@ -1,9 +1,0 @@
-FROM node:24-bookworm-slim
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
-COPY dist ./dist
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
-EXPOSE 3000
-USER node
-CMD ["node", "node_modules/.bin/srvx", "--prod", "-s", "../client", "dist/server/index.js"]
